@@ -1,0 +1,27 @@
+
+def num2ip($numip): 
+  reduce [1,2,3,4][] as $step
+  ( {r:[],n:$numip} ; {r:[.n%256]+.r, n:(.n-.n%256)/256} ).r | join(".");
+
+num2ip(.)
+
+def ip2hex($numip): 
+  reduce [1,2,3,4,5,6,7,8][] as $step
+  ( {r:[],n:$numip} ; {r:[.n%16]+.r, n:(.n-.n%16)/16} ).r;
+
+ip2hex(.)
+
+
+def ip2hex($numip):
+  ["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f"] as $hex_lowcase | 
+  reduce [1,2,3,4,5,6,7,8][] as $step
+  ( {r:[],n:$numip} ; {r:[.n%16]+.r, n:(.n-.n%16)/16} ).r|map($hex_lowcase[.])[];
+
+ip2hex(.)
+
+def ip2hex($numip):
+  ["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f"] as $hex_lowcase | 
+  reduce [1,2,3,4,5,6,7,8][] as $step
+  ( {r:[],n:$numip} ; {r:[.n%16]+.r, n:(.n-.n%16)/16} ).r|map($hex_lowcase[.])|"0x"+join("");
+
+ip2hex(.)
